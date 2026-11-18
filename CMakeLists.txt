@@ -16,6 +16,7 @@ add_library(bminor_lib
   src/common/diagnostics.cpp
   src/lexer/token.cpp
   src/lexer/keyword_table.cpp
+  src/lexer/lexer.cpp
 )
 
 target_include_directories(bminor_lib PUBLIC
