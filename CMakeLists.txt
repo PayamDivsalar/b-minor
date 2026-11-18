@@ -27,4 +27,7 @@ add_executable(bminor src/cli/main.cpp)
 target_link_libraries(bminor PRIVATE bminor_lib)
 
 enable_testing()
-# Test targets will be added in later stages.
+
+add_executable(lexer_tests tests/runner/lexer_tests.cpp)
+target_link_libraries(lexer_tests PRIVATE bminor_lib)
+add_test(NAME lexer_tests COMMAND lexer_tests)
