@@ -17,6 +17,8 @@ add_library(bminor_lib
   src/lexer/token.cpp
   src/lexer/keyword_table.cpp
   src/lexer/lexer.cpp
+  src/ast/ast_dump.cpp
+  src/parser/parser.cpp
 )
 
 target_include_directories(bminor_lib PUBLIC
@@ -31,3 +33,7 @@ enable_testing()
 add_executable(lexer_tests tests/runner/lexer_tests.cpp)
 target_link_libraries(lexer_tests PRIVATE bminor_lib)
 add_test(NAME lexer_tests COMMAND lexer_tests)
+
+add_executable(parser_tests tests/runner/parser_tests.cpp)
+target_link_libraries(parser_tests PRIVATE bminor_lib)
+add_test(NAME parser_tests COMMAND parser_tests)
