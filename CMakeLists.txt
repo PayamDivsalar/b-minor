@@ -5,7 +5,6 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-# Warnings that help catch real bugs without being noisy across compilers.
 if(MSVC)
   add_compile_options(/W4)
 else()
@@ -19,6 +18,7 @@ add_library(bminor_lib
   src/lexer/lexer.cpp
   src/ast/ast_dump.cpp
   src/parser/parser.cpp
+  src/highlight/highlight.cpp
 )
 
 target_include_directories(bminor_lib PUBLIC
@@ -37,3 +37,7 @@ add_test(NAME lexer_tests COMMAND lexer_tests)
 add_executable(parser_tests tests/runner/parser_tests.cpp)
 target_link_libraries(parser_tests PRIVATE bminor_lib)
 add_test(NAME parser_tests COMMAND parser_tests)
+
+add_executable(highlight_tests tests/runner/highlight_tests.cpp)
+target_link_libraries(highlight_tests PRIVATE bminor_lib)
+add_test(NAME highlight_tests COMMAND highlight_tests)
