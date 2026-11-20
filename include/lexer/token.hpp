@@ -12,9 +12,9 @@ enum class TokenType {
   Integer,
   String,
   Char,
-  BoolLiteral,  // true / false (highlight as literal; still reserved)
+  BoolLiteral,  // true / false
 
-  // Keywords (excluding true/false)
+  // Keywords
   KwArray,
   KwBoolean,
   KwChar,
@@ -27,43 +27,38 @@ enum class TokenType {
   KwReturn,
   KwString,
   KwVoid,
-  KwWhile,  // reserved by the language; no while-statement in phase-1 grammar
+  KwWhile,
 
-  // Operators
-  Plus,         // +
-  Minus,        // -
-  Star,         // *
-  Slash,        // /
-  Percent,      // %
-  Caret,        // ^
-  PlusPlus,     // ++
-  MinusMinus,   // --
-  Bang,         // !
-  AmpAmp,       // &&
-  PipePipe,     // ||
-  Less,         // <
-  LessEqual,    // <=
-  Greater,      // >
-  GreaterEqual, // >=
-  EqualEqual,   // ==
-  BangEqual,    // !=
-  Assign,       // =
+  Plus,
+  Minus,
+  Star,
+  Slash,
+  Percent,
+  Caret,
+  PlusPlus,
+  MinusMinus,
+  Bang,
+  AmpAmp,
+  PipePipe,
+  Less,
+  LessEqual,
+  Greater,
+  GreaterEqual,
+  EqualEqual,
+  BangEqual,
+  Assign,
 
-  // Delimiters
-  LBrace,   // {
-  RBrace,   // }
-  LParen,   // (
-  RParen,   // )
-  LBracket, // [
-  RBracket, // ]
+  LBrace,
+  RBrace,
+  LParen,
+  RParen,
+  LBracket,
+  RBracket,
   Semicolon,
   Comma,
   Colon,
 
-  // Trivia kept for highlighting; parser skips these
-  Comment,
-
-  // Error / end
+  Comment,  // kept for highlight; parser skips
   Invalid,
   EndOfFile,
 };
@@ -79,7 +74,6 @@ struct Token {
 
 const char* to_string(TokenType type);
 
-/// Map a scanned identifier lexeme to Keyword / BoolLiteral, or Identifier.
 TokenType classify_identifier(const std::string& lexeme);
 
 }  // namespace bminor

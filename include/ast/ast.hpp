@@ -10,7 +10,6 @@ namespace bminor {
 
 class AstVisitor;
 
-// Simple node kind for dumps / debugging.
 enum class NodeKind {
   Program,
   FuncDecl,
@@ -38,12 +37,10 @@ enum class NodeKind {
   ErrorNode,
 };
 
-// Base of every AST node.
 struct AstNode {
   NodeKind kind;
   Location location;
-  // Phase 1: always empty (null). Kept for later type checking.
-  std::string type_annotation;
+  std::string type_annotation;  // empty in phase 1
 
   explicit AstNode(NodeKind k) : kind(k) {}
   virtual ~AstNode() = default;
@@ -52,8 +49,6 @@ struct AstNode {
 };
 
 using AstPtr = std::unique_ptr<AstNode>;
-
-// ---- Visitor ----
 
 class AstVisitor {
  public:
@@ -84,8 +79,6 @@ class AstVisitor {
   virtual void visit_identifier(struct Identifier& n) = 0;
   virtual void visit_error_node(struct ErrorNode& n) = 0;
 };
-
-// ---- Concrete nodes ----
 
 struct Program : AstNode {
   std::vector<AstPtr> decls;
@@ -277,7 +270,6 @@ struct ErrorNode : AstNode {
   void accept(AstVisitor& v) override { v.visit_error_node(*this); }
 };
 
-// Pretty-print the tree (for `bminor parse` and golden tests).
 std::string dump_ast(const AstNode& root);
 
 }  // namespace bminor

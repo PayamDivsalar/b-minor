@@ -8,7 +8,7 @@ struct KeywordEntry {
   TokenType type;
 };
 
-// Sorted alphabetically for binary search; keeps lookup O(log n) without <map>.
+// sorted for binary search
 const KeywordEntry kKeywords[] = {
     {"array", TokenType::KwArray},
     {"boolean", TokenType::KwBoolean},

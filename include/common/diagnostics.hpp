@@ -20,8 +20,7 @@ struct Diagnostic {
   std::string message;
 };
 
-/// Collects diagnostics without aborting analysis. Phase 1 reports Errors;
-/// Warning/Note are reserved for later phases but kept for a stable API.
+// Collect errors without stopping the analysis.
 class Diagnostics {
  public:
   void error(Location location, std::string message);
@@ -36,7 +35,7 @@ class Diagnostics {
 
   void clear();
 
-  /// Prints `file:line:col: error: message` (and warning/note variants).
+  // Prints: file:line:col: error: message
   void print(std::ostream& out) const;
 
  private:

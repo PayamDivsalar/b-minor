@@ -1,46 +1,34 @@
 # Design Notes (Phase 1)
 
-Short notes for the oral defense. Keep this file in sync with the code.
+Short notes for the oral defense.
 
-## Module layout
+## Modules
 
 | Module | Role |
 |---|---|
-| `common` | `Location` + `Diagnostics` (collect many errors, do not abort) |
+| `common` | `Location` and `Diagnostics` |
 | `lexer` | Hand-written DFA → tokens |
 | `ast` | Tree nodes + `dump_ast` |
 | `parser` | Recursive descent → AST |
-| `highlight` | AST-guided token colors → ANSI / HTML |
+| `highlight` | AST-based colors → ANSI / HTML |
 | `cli` | `lex` / `parse` / `highlight` |
 
-No external libraries. C++17 + CMake only.
+C++17 + CMake only. No external libraries.
 
 ## Why these choices
 
-- **DFA by hand, not `std::regex`:** matches the course requirement and makes
-  Maximal Munch / comment-vs-slash decisions obvious in code.
-- **Keyword after longest identifier:** `return` vs `returnx` without special
-  casing every keyword in the DFA.
-- **Comments kept as tokens:** highlighter needs them; parser just skips them.
-- **`unique_ptr` AST + Visitor:** simple ownership, easy dump / highlight walk.
-- **`type_annotation` empty string:** placeholder for later semantic phase.
-- **Panic-mode recovery:** skip to `;` `}` or statement keywords so one run can
-  show several errors.
-- **Missing `)` insertion:** report error, pretend `)` was there, keep parsing
-  the `{` body.
-- **Highlighter is AST-based:** same IDENT lexeme can be Function (callee /
-  func name) or Variable (param / local). Token-only coloring cannot do that.
+- DFA by hand, not `std::regex` — Maximal Munch and `//` vs `/` are clear in code.
+- Scan a full identifier, then check the keyword table (`return` vs `returnx`).
+- Keep comments as tokens for highlighting; the parser skips them.
+- `unique_ptr` AST + Visitor — simple ownership and easy dump.
+- `type_annotation` stays empty in phase 1.
+- Panic-mode: skip to `;`, `}`, or statement keywords (`if`, `for`, …).
+- Missing `)` before `{`: report error and continue as if `)` was there.
+- Highlighter walks the AST so function names/callees differ from variables.
 
-## Error strategy
+## Colors
 
-1. Lexer: bad char / bad literal → `INVALID` + diagnostic, continue.
-2. Parser: unexpected token → message `file:line:col: error: expected X, got Y`,
-   then synchronize (always consume ≥1 token).
-3. Exit code `1` if any error, but no crash.
-
-## Highlighter colors
-
-| Kind | ANSI idea | HTML class |
+| Kind | ANSI | HTML class |
 |---|---|---|
 | Keyword | bold blue | `kw` |
 | Type | cyan | `type` |
@@ -52,33 +40,31 @@ No external libraries. C++17 + CMake only.
 | Comment | dim | `cmt` |
 | Error | red underline | `err` |
 
-Whitespace between tokens is copied unchanged from the source buffer (by offset),
-so stripping ANSI/HTML tags reproduces the original text.
+Gaps between tokens are copied from the source by offset, so stripping
+ANSI/HTML gives back the original text.
 
-## Likely defense questions (short answers)
+## Likely defense questions
 
-**Q: Why is `-1` two tokens?**  
-A: Maximal token for numbers is `[0-9]+`. Minus is always an operator so
-`n - 1` stays `IDENT OP_- INT`.
+**Why is `-1` two tokens?**  
+Numbers are `[0-9]+`. Minus is always an operator.
 
-**Q: How do you decide `<=` vs `<` `=`?**  
-A: After seeing `<`, peek for `=` (Maximal Munch).
+**How do you get one token for `<=`?**  
+After `<`, peek for `=` (Maximal Munch).
 
-**Q: Is the grammar LL(1)?**  
-A: Almost. One LL(2) point: `IDENT ':'` means declaration, otherwise expression.
+**Is the grammar LL(1)?**  
+Almost. One LL(2) spot: `IDENT` followed by `:` means a declaration.
 
-**Q: How is dangling-else handled?**  
-A: `parse_if` reads optional `else` right away → nearest `if` wins.
+**dangling-else?**  
+`else` binds to the nearest `if` (same as C).
 
-**Q: How do you avoid infinite loops in recovery?**  
-A: `synchronize` always advances at least one token, or stops at EOF.
+**Infinite loop in recovery?**  
+`synchronize` always consumes at least one token, or hits EOF.
 
-**Q: How does highlight tell `foo` the function from `n` the variable?**  
-A: Walk AST: `FuncDecl` / `CallExpr` mark offsets as Function; params/vars as
-Variable. Then map those offsets onto IDENT tokens.
+**Function vs variable in highlight?**  
+Walk the AST: `FuncDecl` / `CallExpr` → Function; params/vars → Variable.
 
-**Q: Why keep `while` as a keyword with no while-statement?**  
-A: The PDF lists it as reserved but says the language has no while loop.
+**Why is `while` a keyword with no while-statement?**  
+PDF lists it as reserved but says the language has no while loop.
 
-**Q: What is still null in the AST?**  
-A: `type_annotation` on every node — filled in a later phase.
+**What is `type_annotation`?**  
+Placeholder for a later semantic phase. Empty for now.

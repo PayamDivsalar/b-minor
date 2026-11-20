@@ -9,13 +9,11 @@
 
 namespace bminor {
 
-/// Hand-written DFA scanner (no std::regex). Emits tokens with exact lexemes
-/// and 1-based locations; whitespace is discarded; comments are kept.
+// Simple DFA lexer (no regex).
 class Lexer {
  public:
   Lexer(std::string file, std::string source, Diagnostics& diagnostics);
 
-  /// Tokenize the entire buffer. Always ends with EndOfFile. Never throws.
   std::vector<Token> tokenize();
 
  private:
@@ -35,8 +33,6 @@ class Lexer {
   Token scan_line_comment(std::size_t start_offset, int start_line, int start_column);
   Token scan_block_comment(std::size_t start_offset, int start_line, int start_column);
   Token scan_operator_or_invalid(std::size_t start_offset, int start_line, int start_column);
-
-  /// Consume one escape body after seeing '\\'. Returns false on invalid escape.
   bool consume_escape(std::string& out_message);
 
   std::string file_;

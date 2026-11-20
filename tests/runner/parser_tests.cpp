@@ -51,6 +51,9 @@ void test_factorial_ast() {
   check(dump.find("BinaryExpr op=*") != std::string::npos, "dump has multiply");
   check(dump.find("CallExpr") != std::string::npos, "dump has call");
   check(dump.find("BinaryExpr op=-") != std::string::npos, "dump has minus");
+  // return n * factorial(n - 1) shape
+  check(dump.find("ReturnStmt") != std::string::npos, "dump has return");
+  check(dump.find("Identifier n") != std::string::npos, "dump has n");
 }
 
 void test_array_and_for() {

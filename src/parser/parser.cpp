@@ -1,7 +1,5 @@
 #include "parser/parser.hpp"
 
-#include <utility>
-
 namespace bminor {
 
 Parser::Parser(std::vector<Token> tokens, Diagnostics& diagnostics)

@@ -1,8 +1,7 @@
 # Minor-B Lexical Specification (Phase 1)
 
-This document defines the token categories scanned by the hand-written DFA in
-`src/lexer/lexer.cpp`. Assumptions that extend or clarify the course PDF
-(پیوست ب) are marked **`[ASSUMPTION]`**.
+Token categories for the hand-written DFA in `src/lexer/lexer.cpp`.
+Extra choices beyond the course PDF are marked **`[ASSUMPTION]`**.
 
 ## Token categories (regular expressions)
 
@@ -39,7 +38,7 @@ reject it as a statement later **`[ASSUMPTION]`**.
 |---|---|
 | `\n` | newline (ASCII 10) |
 | `\0` | NUL (ASCII 0) |
-| `\t` | tab (ASCII 9) — required by grading rubric |
+| `\t` | tab (ASCII 9) |
 | `\\` | backslash |
 | `\"` | double quote |
 | `\'` | single quote |
